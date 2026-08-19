@@ -1,0 +1,17 @@
+{
+    "Home": "Home",
+    "About": "About",
+    "Product": "Product",
+    "Stock Out": "Stock Out",
+    "Only :qty :unit available": "Only :qty :unit available",
+    "Apply Adjustment": "Apply Adjustment",
+    "Increase": "Increase",
+    "Decrease": "Decrease",
+    "Profile": "Profile",
+    "Settings": "Settings",
+    "Sign Out": "Sign Out",
+    "Dashboard": "Dashboard",
+    "Category": "Category",
+    "Supplier": "Supplier",
+    "Stock In": "Stock In"
+}

@@ -1,0 +1,8 @@
+#!/bin/zshch
+
+docker-compose -f docker-compose.yml -p bbu up -d
+
+docker-compose -f docker-compose.yml -p bbu exec app php artisan migrate
+
+exit 0
+

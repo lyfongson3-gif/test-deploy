@@ -1,0 +1,23 @@
+{
+    "Home": "ទំព័រេដើម",
+    "About": "អំពី",
+    "Product": "ផលិតផល",
+    "Stock Out": "អស់ស្តុក",
+    "Only :qty :unit available": "នៅសល់តែ :qty :unit ប៉ុណ្ណុះ",
+    "Apply Adjustment": "អនុវត្តការកែតម្រូវស្តុក",
+    "Increase": "បន្ថែមស្តុក",
+    "Decrease": "ដកស្តុក",
+    "Profile": "ប្រវត្តិរូប",
+    "Settings": "ការកំណត់",
+    "Sign Out": "ចេញ",
+    "Dashboard": "ផ្ទាំងគ្រប់គ្រង",
+    "Category": "ប្រភេទផលិតផល",
+    "Supplier": "អ្នកផ្គត់ផ្គង់",
+    "Stock In": "បញ្ចូលស្តុក",
+    "Stock Adjustment": "កែតម្រូវស្តុក",
+    "Stock Report": "របាយការណ៍ស្តុក",
+    "User": "អ្នកប្រើប្រាស់",
+    "Role": "តួនាទី",
+    "Permission": "ការអនុញ្ញាត",
+    "Product Settings": "ការកំណត់ផលិតផល"
+}

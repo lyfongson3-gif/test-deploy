@@ -1,29 +1,31 @@
 <x-app-layout>
 
-<x-slot name="header">
-    <div class="flex justify-between items-center">
+<div class="py-6">
+
+    <div class="flex items-center justify-between mb-6">
+
         <div>
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            <h2 class="text-2xl font-bold text-gray-900">
                 Products
             </h2>
 
             <p class="text-sm text-gray-500 mt-1">
-                Manage your products and inventory
+                Manage your products
             </p>
         </div>
 
-        <a
-            href="{{ route('product.create') }}"
-            class="bg-indigo-600 hover:bg-indigo-700 text-white
-                   px-4 py-2 rounded-lg text-sm font-medium"
+        <button
+            type="button"
+            onclick="document.getElementById('productModal').classList.remove('hidden')"
+            class="px-4 py-2 rounded-lg
+                bg-primary-600
+                hover:bg-primary-700
+                text-white font-medium"
         >
             + Add Product
-        </a>
+        </button>
+
     </div>
-</x-slot>
-
-<div class="py-6">
-
     <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
 
         {{-- Success message --}}
@@ -326,21 +328,23 @@
                                         <div class="flex justify-end items-center gap-3">
 
                                             {{-- View --}}
-                                            <a
-                                                href="{{ route('product.show', $product->id) }}"
+                                            <button
+                                                type="button"
+                                                onclick="document.getElementById('viewProductModal{{ $product->id }}').classList.remove('hidden')"
                                                 class="text-gray-600 hover:text-gray-900"
                                             >
                                                 View
-                                            </a>
+                                            </button>
 
 
                                             {{-- Edit --}}
-                                            <a
-                                                href="{{ route('product.edit', $product->id) }}"
+                                            <button
+                                                type="button"
+                                                onclick="openEditProduct({{ $product->id }})"
                                                 class="text-indigo-600 hover:text-indigo-800"
                                             >
                                                 Edit
-                                            </a>
+                                            </button>
 
 
                                             {{-- Delete --}}
@@ -429,5 +433,86 @@
     </div>
 
 </div>
+
+{{-- ====================================================== --}}
+{{-- MODALS                                                 --}}
+{{-- ====================================================== --}}
+
+{{-- Add Product --}}
+@include('product.modals.add', [
+    'categories' => $categories
+])
+
+
+{{-- View Product Modals --}}
+@foreach ($products as $product)
+
+    @include('product.modals.view', [
+        'product' => $product
+    ])
+
+@endforeach
+
+{{-- Edit Product Modals --}}
+@foreach ($products as $product)
+
+    @include('product.modals.edit', [
+        'product' => $product,
+        'categories' => $categories
+    ])
+
+@endforeach
+
+<script>
+
+    function openViewProduct(id) {
+
+        const modal = document.getElementById(
+            'viewProductModal' + id
+        );
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+
+    function closeViewProduct(id) {
+        document
+            .getElementById('viewProductModal' + id)
+            .classList.add('hidden');
+    }
+
+
+    function openEditProduct(id) {
+
+        const modal = document.getElementById(
+            'editProductModal' + id
+        );
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+
+    function closeEditProduct(id) {
+
+        const modal = document.getElementById(
+            'editProductModal' + id
+        );
+
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+
+
+    function closeProductModal() {
+
+        const modal = document.getElementById('productModal');
+
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+
+</script>
 
 </x-app-layout> 

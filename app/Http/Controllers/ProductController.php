@@ -13,7 +13,7 @@ class ProductController extends Controller
     {
         $query = Product::with('category');
 
-        // Search by product name or SKU
+        // Search
         if ($request->filled('search')) {
             $search = $request->search;
 
@@ -23,12 +23,12 @@ class ProductController extends Controller
             });
         }
 
-        // Filter by category
+        // Category filter
         if ($request->filled('category_id')) {
             $query->where('category_id', $request->category_id);
         }
 
-        // Filter by stock status
+        // Stock filter
         if ($request->stock_status === 'out') {
             $query->where('stock', 0);
         }
@@ -43,25 +43,17 @@ class ProductController extends Controller
 
         $products = $query
             ->latest()
-            ->paginate(10)
+            ->paginate(5)
             ->withQueryString();
 
-        $categories = Category::orderBy('name')->get();
+        $categories = Category::where('active', 1)
+            ->orderBy('name')
+            ->get();
 
         return view('product.index', compact(
             'products',
             'categories'
         ));
-    }
-
-    // Show Add Product form
-    public function create()
-    {
-        $categories = Category::where('active', 1)
-            ->orderBy('name')
-            ->get();
-
-        return view('product.create', compact('categories'));
     }
 
     // Store new product
@@ -82,26 +74,6 @@ class ProductController extends Controller
         return redirect()
             ->route('product.index')
             ->with('success', 'Product created successfully.');
-    }
-
-    // Show one product
-    public function show($id)
-    {
-        $product = Product::with('category')->findOrFail($id);
-
-        return view('product.show', compact('product'));
-    }
-
-    // Show Edit Product form
-    public function edit($id)
-    {
-        $product = Product::findOrFail($id);
-
-        $categories = Category::where('active', 1)
-            ->orderBy('name')
-            ->get();
-
-        return view('product.edit', compact('product', 'categories'));
     }
 
     // Update product

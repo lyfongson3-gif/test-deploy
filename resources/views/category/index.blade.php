@@ -97,6 +97,7 @@
     <div class="px-4 py-2">
         {{ $categories->links() }}
     </div>
+    @include('category.add')
     @include('category.edit')
 </div>
 </x-app-layout>

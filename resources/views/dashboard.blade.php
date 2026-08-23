@@ -18,58 +18,10 @@
                 Overview of your business performance
             </p>
         </div>
-
-        <select
-            class="border-gray-300 rounded-lg text-sm focus:border-indigo-500 focus:ring-indigo-500"
-        >
-            <option>Last 7 Days</option>
-            <option>Last 30 Days</option>
-            <option>This Month</option>
-            <option>Last Month</option>
-            <option>This Year</option>
-        </select>
     </div>
 
     {{-- Summary Cards --}}
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
-
-        {{-- Total Sales --}}
-        <div class="bg-white rounded-xl shadow-sm p-6">
-            <p class="text-sm text-gray-500">Total Sales</p>
-
-            <div class="flex items-center justify-between mt-2">
-                <h2 class="text-2xl font-bold text-gray-900">
-                    $24,580
-                </h2>
-
-                <span class="text-sm text-green-600">
-                    +12.5%
-                </span>
-            </div>
-
-            <p class="text-xs text-gray-400 mt-2">
-                Compared with last month
-            </p>
-        </div>
-
-        {{-- Total Orders --}}
-        <div class="bg-white rounded-xl shadow-sm p-6">
-            <p class="text-sm text-gray-500">Total Orders</p>
-
-            <div class="flex items-center justify-between mt-2">
-                <h2 class="text-2xl font-bold text-gray-900">
-                    1,284
-                </h2>
-
-                <span class="text-sm text-green-600">
-                    +8.2%
-                </span>
-            </div>
-
-            <p class="text-xs text-gray-400 mt-2">
-                Compared with last month
-            </p>
-        </div>
 
         {{-- Total Products --}}
         <div class="bg-white rounded-xl shadow-sm p-6">
@@ -77,36 +29,197 @@
 
             <div class="flex items-center justify-between mt-2">
                 <h2 class="text-2xl font-bold text-gray-900">
-                    2,450
+                    {{ number_format($totalProducts) }}
                 </h2>
 
                 <span class="text-sm text-blue-600">
-                    +2.4%
+                    Products
                 </span>
             </div>
 
             <p class="text-xs text-gray-400 mt-2">
-                Compared with last month
+                Products in inventory
             </p>
         </div>
 
-        {{-- Total Customers --}}
+
+        {{-- Categories --}}
         <div class="bg-white rounded-xl shadow-sm p-6">
-            <p class="text-sm text-gray-500">Total Customers</p>
+            <p class="text-sm text-gray-500">Categories</p>
 
             <div class="flex items-center justify-between mt-2">
                 <h2 class="text-2xl font-bold text-gray-900">
-                    326
+                    {{ number_format($totalCategories) }}
                 </h2>
 
-                <span class="text-sm text-green-600">
-                    +5.4%
+                <span class="text-sm text-indigo-600">
+                    Active
                 </span>
             </div>
 
             <p class="text-xs text-gray-400 mt-2">
-                Compared with last month
+                Active product categories
             </p>
+        </div>
+
+
+        {{-- Total Stock --}}
+        <div class="bg-white rounded-xl shadow-sm p-6">
+            <p class="text-sm text-gray-500">Total Stock</p>
+
+            <div class="flex items-center justify-between mt-2">
+                <h2 class="text-2xl font-bold text-gray-900">
+                    {{ number_format($totalStock) }}
+                </h2>
+
+                <span class="text-sm text-green-600">
+                    Units
+                </span>
+            </div>
+
+            <p class="text-xs text-gray-400 mt-2">
+                Current inventory quantity
+            </p>
+        </div>
+
+
+        {{-- Stock Value --}}
+        <div class="bg-white rounded-xl shadow-sm p-6">
+            <p class="text-sm text-gray-500">Stock Value</p>
+
+            <div class="flex items-center justify-between mt-2">
+                <h2 class="text-2xl font-bold text-gray-900">
+                    ${{ number_format($stockValue, 2) }}
+                </h2>
+
+                <span class="text-sm text-purple-600">
+                    Value
+                </span>
+            </div>
+
+            <p class="text-xs text-gray-400 mt-2">
+                Current inventory value
+            </p>
+        </div>
+
+    </div>
+
+    {{-- Inventory Alerts --}}
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+
+        {{-- Low Stock --}}
+        <div class="bg-white rounded-xl shadow-sm p-6">
+
+            <div class="flex items-center justify-between mb-5">
+                <div>
+                    <h2 class="text-lg font-semibold text-gray-900">
+                        Low Stock
+                    </h2>
+
+                    <p class="text-sm text-gray-500">
+                        Products that need restocking
+                    </p>
+                </div>
+
+                <span class="px-3 py-1 rounded-full text-xs font-medium
+                            bg-yellow-100 text-yellow-700">
+                    {{ $lowStock }} products
+                </span>
+            </div>
+
+            <div class="space-y-3">
+
+                @forelse ($lowStockProducts as $product)
+
+                    <div class="flex items-center justify-between
+                                py-3 border-b border-gray-100 last:border-0">
+
+                        <div>
+                            <p class="font-medium text-gray-900">
+                                {{ $product->name }}
+                            </p>
+
+                            <p class="text-xs text-gray-500">
+                                SKU: {{ $product->sku }}
+                            </p>
+                        </div>
+
+                        <span class="font-semibold text-yellow-600">
+                            {{ $product->stock }} left
+                        </span>
+
+                    </div>
+
+                @empty
+
+                    <div class="py-8 text-center text-gray-400">
+                        <p class="text-sm">
+                            No low-stock products
+                        </p>
+                    </div>
+
+                @endforelse
+
+            </div>
+
+        </div>
+
+
+        {{-- Out of Stock --}}
+        <div class="bg-white rounded-xl shadow-sm p-6">
+
+            <div class="flex items-center justify-between mb-5">
+                <div>
+                    <h2 class="text-lg font-semibold text-gray-900">
+                        Out of Stock
+                    </h2>
+
+                    <p class="text-sm text-gray-500">
+                        Products currently unavailable
+                    </p>
+                </div>
+
+                <span class="px-3 py-1 rounded-full text-xs font-medium
+                            bg-red-100 text-red-700">
+                    {{ $outOfStock }} products
+                </span>
+            </div>
+
+            <div class="space-y-3">
+
+                @forelse ($outOfStockProducts as $product)
+
+                    <div class="flex items-center justify-between
+                                py-3 border-b border-gray-100 last:border-0">
+
+                        <div>
+                            <p class="font-medium text-gray-900">
+                                {{ $product->name }}
+                            </p>
+
+                            <p class="text-xs text-gray-500">
+                                SKU: {{ $product->sku }}
+                            </p>
+                        </div>
+
+                        <span class="font-semibold text-red-600">
+                            Out of stock
+                        </span>
+
+                    </div>
+
+                @empty
+
+                    <div class="py-8 text-center text-gray-400">
+                        <p class="text-sm">
+                            No out-of-stock products
+                        </p>
+                    </div>
+
+                @endforelse
+
+            </div>
+
         </div>
 
     </div>
@@ -116,23 +229,38 @@
 
         {{-- Sales Overview --}}
         <div class="lg:col-span-2 bg-white rounded-xl shadow-sm p-6">
-            <div class="flex items-center justify-between mb-6">
+
+            <div class="flex items-center justify-between mb-5">
+
                 <div>
                     <h2 class="text-lg font-semibold text-gray-900">
-                        Sales Overview
+                        Sale Overview
                     </h2>
 
                     <p class="text-sm text-gray-500">
-                        Sales performance over time
+                        Completed sales over the last 7 days
                     </p>
                 </div>
+
+                <div class="text-right">
+                    <p class="text-xs text-gray-500">
+                        Total Sales
+                    </p>
+
+                    <p class="text-lg font-semibold text-gray-900">
+                        ${{ number_format($totalSales, 2) }}
+                    </p>
+                </div>
+
             </div>
 
-            {{-- Chart will go here --}}
+
             <div class="h-72">
-                <canvas id="salesChart"></canvas>
+                <canvas id="salesOverviewChart"></canvas>
             </div>
+
         </div>
+
 
         {{-- Order Status --}}
         <div class="bg-white rounded-xl shadow-sm p-6">
@@ -145,7 +273,6 @@
                 Current order distribution
             </p>
 
-            {{-- Chart will go here --}}
             <div class="h-72">
                 <canvas id="orderStatusChart"></canvas>
             </div>
@@ -163,17 +290,17 @@
             <div class="flex items-center justify-between mb-5">
                 <div>
                     <h2 class="text-lg font-semibold text-gray-900">
-                        Top Selling Products
+                        Recent Products
                     </h2>
 
                     <p class="text-sm text-gray-500">
-                        Best performing products
+                        Recently added products
                     </p>
                 </div>
 
-                <a href="#"
-                class="text-sm font-medium text-indigo-600 hover:text-indigo-800">
-                    View All
+                <a href="{{ route('product.index') }}"
+                    class="text-sm font-medium text-indigo-600 hover:text-indigo-800">
+                        View All
                 </a>
             </div>
 
@@ -187,88 +314,46 @@
                         </th>
 
                         <th class="text-right pb-3 font-medium text-gray-500">
-                            Sold
+                            Stock
                         </th>
 
                         <th class="text-right pb-3 font-medium text-gray-500">
-                            Revenue
+                            Price
                         </th>
                     </tr>
                 </thead>
 
                 <tbody>
 
-                    <tr class="border-b border-gray-100">
+                @forelse ($recentProducts as $product)
+
+                    <tr class="border-b border-gray-100 last:border-0">
+
                         <td class="py-4 font-medium text-gray-900">
-                            Gold Ring
+                            {{ $product->name }}
                         </td>
 
                         <td class="py-4 text-right text-gray-600">
-                            182
+                            {{ number_format($product->stock) }}
                         </td>
 
                         <td class="py-4 text-right font-medium text-gray-900">
-                            $12,430
+                            ${{ number_format($product->price, 2) }}
                         </td>
+
                     </tr>
 
-                    <tr class="border-b border-gray-100">
-                        <td class="py-4 font-medium text-gray-900">
-                            Silver Necklace
-                        </td>
-
-                        <td class="py-4 text-right text-gray-600">
-                            145
-                        </td>
-
-                        <td class="py-4 text-right font-medium text-gray-900">
-                            $8,720
-                        </td>
-                    </tr>
-
-                    <tr class="border-b border-gray-100">
-                        <td class="py-4 font-medium text-gray-900">
-                            Classic Watch
-                        </td>
-
-                        <td class="py-4 text-right text-gray-600">
-                            97
-                        </td>
-
-                        <td class="py-4 text-right font-medium text-gray-900">
-                            $7,340
-                        </td>
-                    </tr>
-
-                    <tr class="border-b border-gray-100">
-                        <td class="py-4 font-medium text-gray-900">
-                            Diamond Bracelet
-                        </td>
-
-                        <td class="py-4 text-right text-gray-600">
-                            82
-                        </td>
-
-                        <td class="py-4 text-right font-medium text-gray-900">
-                            $6,120
-                        </td>
-                    </tr>
+                @empty
 
                     <tr>
-                        <td class="pt-4 font-medium text-gray-900">
-                            Gold Necklace
-                        </td>
-
-                        <td class="pt-4 text-right text-gray-600">
-                            74
-                        </td>
-
-                        <td class="pt-4 text-right font-medium text-gray-900">
-                            $5,890
+                        <td colspan="3" class="py-8 text-center text-gray-400">
+                            No products found.
                         </td>
                     </tr>
 
-                </tbody>
+                @endforelse
+
+            </tbody>
 
             </table>
         </div>
@@ -321,125 +406,63 @@
 
             <tbody>
 
-                <tr class="border-b border-gray-100">
+                @forelse ($recentOrders as $order)
 
-                    <td class="py-4 font-medium text-gray-900">
-                        #1024
-                    </td>
+                    <tr class="border-b border-gray-100 last:border-0">
 
-                    <td class="py-4 text-gray-600">
-                        John Doe
-                    </td>
+                        <td class="py-4 font-medium text-gray-900">
+                            {{ $order->order_number }}
+                        </td>
 
-                    <td class="py-4 text-right font-medium text-gray-900">
-                        $250.00
-                    </td>
+                        <td class="py-4 text-gray-600">
+                            {{ $order->product->name ?? '—' }}
+                        </td>
 
-                    <td class="py-4 text-right">
-                        <span class="inline-flex px-2.5 py-1
-                                    rounded-full text-xs font-medium
-                                    bg-green-100 text-green-700">
-                            Paid
-                        </span>
-                    </td>
+                        <td class="py-4 text-right font-medium text-gray-900">
+                            ${{ number_format($order->total_amount, 2) }}
+                        </td>
 
-                </tr>
+                        <td class="py-4 text-right">
 
-                <tr class="border-b border-gray-100">
+                            @if ($order->status === 'completed')
 
-                    <td class="py-4 font-medium text-gray-900">
-                        #1023
-                    </td>
+                                <span class="inline-flex px-2.5 py-1
+                                            rounded-full text-xs font-medium
+                                            bg-green-100 text-green-700">
+                                    Completed
+                                </span>
 
-                    <td class="py-4 text-gray-600">
-                        Alex Smith
-                    </td>
+                            @elseif ($order->status === 'pending')
 
-                    <td class="py-4 text-right font-medium text-gray-900">
-                        $120.00
-                    </td>
+                                <span class="inline-flex px-2.5 py-1
+                                            rounded-full text-xs font-medium
+                                            bg-yellow-100 text-yellow-700">
+                                    Pending
+                                </span>
 
-                    <td class="py-4 text-right">
-                        <span class="inline-flex px-2.5 py-1
-                                    rounded-full text-xs font-medium
-                                    bg-green-100 text-green-700">
-                            Paid
-                        </span>
-                    </td>
+                            @elseif ($order->status === 'cancelled')
 
-                </tr>
+                                <span class="inline-flex px-2.5 py-1
+                                            rounded-full text-xs font-medium
+                                            bg-red-100 text-red-700">
+                                    Cancelled
+                                </span>
 
-                <tr class="border-b border-gray-100">
+                            @endif
 
-                    <td class="py-4 font-medium text-gray-900">
-                        #1022
-                    </td>
+                        </td>
 
-                    <td class="py-4 text-gray-600">
-                        Kim Lee
-                    </td>
+                    </tr>
 
-                    <td class="py-4 text-right font-medium text-gray-900">
-                        $430.00
-                    </td>
+                @empty
 
-                    <td class="py-4 text-right">
-                        <span class="inline-flex px-2.5 py-1
-                                    rounded-full text-xs font-medium
-                                    bg-yellow-100 text-yellow-700">
-                            Pending
-                        </span>
-                    </td>
+                    <tr>
+                        <td colspan="4" class="py-8 text-center text-gray-400">
+                            No orders found.
+                        </td>
+                    </tr>
 
-                </tr>
-
-                <tr class="border-b border-gray-100">
-
-                    <td class="py-4 font-medium text-gray-900">
-                        #1021
-                    </td>
-
-                    <td class="py-4 text-gray-600">
-                        Dara Sok
-                    </td>
-
-                    <td class="py-4 text-right font-medium text-gray-900">
-                        $180.00
-                    </td>
-
-                    <td class="py-4 text-right">
-                        <span class="inline-flex px-2.5 py-1
-                                    rounded-full text-xs font-medium
-                                    bg-green-100 text-green-700">
-                            Paid
-                        </span>
-                    </td>
-
-                </tr>
-
-                <tr>
-
-                    <td class="pt-4 font-medium text-gray-900">
-                        #1020
-                    </td>
-
-                    <td class="pt-4 text-gray-600">
-                        Chan Vuth
-                    </td>
-
-                    <td class="pt-4 text-right font-medium text-gray-900">
-                        $320.00
-                    </td>
-
-                    <td class="pt-4 text-right">
-                        <span class="inline-flex px-2.5 py-1
-                                    rounded-full text-xs font-medium
-                                    bg-red-100 text-red-700">
-                            Cancelled
-                        </span>
-                    </td>
-
-                </tr>
+                @endforelse
 
             </tbody>
 
@@ -449,5 +472,152 @@
     </div>
 
 </div>
+
+{{-- Chart.js --}}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+{{-- Dashboard Charts --}}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+        // ==========================================
+        // Sales Overview Chart
+        // ==========================================
+
+        const salesCanvas = document.getElementById('salesOverviewChart');
+
+        if (salesCanvas) {
+
+            const salesLabels = @json($saleChartLabels);
+            const salesData = @json($saleChartData);
+
+            new Chart(salesCanvas, {
+                type: 'line',
+
+                data: {
+                    labels: salesLabels,
+
+                    datasets: [{
+                        label: 'Sales',
+                        data: salesData,
+
+                        borderWidth: 2,
+                        tension: 0.4,
+
+                        fill: true,
+
+                        pointRadius: 4,
+                        pointHoverRadius: 4
+                    }]
+                },
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    // Prevent visual data transitions
+                    animation: false,
+
+                    // Prevent hover animation
+                    hover: {
+                        animationDuration: 0
+                    },
+
+                    plugins: {
+
+                        legend: {
+                            display: false
+                        },
+
+                        tooltip: {
+                            callbacks: {
+                                label: function (context) {
+                                    return '$' +
+                                        Number(context.raw).toFixed(2);
+                                }
+                            }
+                        }
+                    },
+
+                    scales: {
+
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        },
+
+                        y: {
+                            beginAtZero: true,
+
+                            ticks: {
+                                callback: function (value) {
+                                    return '$' + value;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+
+        // ==========================================
+        // Order Status Donut Chart
+        // ==========================================
+
+        const orderStatusCanvas =
+            document.getElementById('orderStatusChart');
+
+        if (orderStatusCanvas) {
+
+            const orderStatus = @json($orderStatus);
+
+            new Chart(orderStatusCanvas, {
+
+                type: 'doughnut',
+
+                data: {
+                    labels: [
+                        'Pending',
+                        'Completed',
+                        'Cancelled'
+                    ],
+
+                    datasets: [{
+                        data: [
+                            Number(orderStatus.pending),
+                            Number(orderStatus.completed),
+                            Number(orderStatus.cancelled)
+                        ],
+
+                        borderWidth: 2,
+                        hoverOffset: 0
+                    }]
+                },
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    animation: false,
+
+                    hover: {
+                        animationDuration: 0
+                    },
+
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    },
+
+                    cutout: '65%'
+                }
+            });
+        }
+
+    });
+</script>
 
 </x-app-layout>

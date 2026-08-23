@@ -15,7 +15,7 @@ class CategoryController extends Controller
         ->when($request->search, function($query, $search){
             $query->where('name', 'like', "%{$search}%");
         })
-        ->paginate(2);
+        ->paginate(5);
         // SELECT * FROM categories WHERE active = true;
         // dd($categories);
         return view('category.index', [

@@ -40,7 +40,7 @@
             return {
                 data: config.defaults,
                 errors: {},
-                this.loading: true,
+                loading: true,
 
                 async save() {
                     const form = new FormData(this.$refs.frm);

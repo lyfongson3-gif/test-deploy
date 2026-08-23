@@ -10,7 +10,7 @@
             <span class="sr-only">Close modal</span>
         </button>
     </div>
-    <form method="POST" x-ref="frm" @submit.prevent="save()">
+    <form method="POST" action="{{ route('category.store') }}">
         @csrf
 
         <div class="mt-4">
